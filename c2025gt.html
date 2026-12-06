@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANTA C202 5 GT | ANTA</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    color: #080808;
+    background: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.navbar-brand {
+    font-weight: 900;
+    font-size: 28px;
+    letter-spacing: 2px;
+}
+
+.navbar .nav-link {
+    color: #111;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.product-wrap {
+    max-width: 1120px;
+    margin: 45px auto 70px;
+    padding: 0 18px;
+}
+
+.product-image {
+    background: #f2f2f2;
+    border-radius: 6px;
+    aspect-ratio: 1/1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.product-info {
+    padding: 12px 0 0 42px;
+}
+
+.product-title {
+    font-family: 'Barlow Condensed', Impact, 'Arial Narrow', sans-serif;
+    font-weight: 900;
+    font-size: clamp(34px, 4vw, 46px);
+    line-height: 1.05;
+    margin-bottom: 7px;
+}
+
+.category {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.price {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.rating {
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 24px;
+}
+
+.size-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+    max-width: 390px;
+}
+
+.size-btn {
+    border: 1px solid #ccc;
+    background: #fff;
+    border-radius: 4px;
+    padding: 9px 4px;
+    font-size: 13px;
+}
+
+.size-btn.active {
+    border: 2px solid #111;
+}
+
+.purchase {
+    display: flex;
+    gap: 10px;
+    max-width: 390px;
+    margin: 25px 0;
+}
+
+.purchase button {
+    border-radius: 30px;
+    padding: 11px 15px;
+    flex: 1;
+    font-weight: 600;
+}
+
+.add {
+    background: #000;
+    color: #fff;
+}
+
+.add:hover {
+    background: #333;
+    color: #fff;
+}
+
+.buy {
+    border: 1px solid #111;
+    background: #fff;
+}
+
+.details {
+    max-width: 390px;
+    color: #555;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+footer {
+    background: #000;
+    color: #fff;
+    padding: 30px 0;
+}
+
+@media(max-width: 767px) {
+    .product-wrap {
+        margin: 20px auto 45px;
+    }
+
+    .product-info {
+        padding: 25px 5px 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg border-bottom sticky-top bg-white">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand text-dark" href="anta-main-page-linked.html">ANTA</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="anta-main-page-linked.html#basketball">BASKETBALL</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="anta-main-page-linked.html#running">RUNNING</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="anta-main-page-linked.html#trail">APPAREL</a>
+                </li>
+            </ul>
+
+            <a class="btn btn-outline-dark btn-sm rounded-pill" href="anta-main-page-linked.html">
+                Continue Shopping
+            </a>
+        </div>
+    </div>
+</nav>
+
+<main class="container-fluid product-wrap">
+    <div class="row g-4">
+
+        <section class="col-md-6">
+            <div class="product-image">
+                <img src="shoe-images/shoe8.png" alt="ANTA C202 5 GT">
+            </div>
+        </section>
+
+        <section class="col-md-6 product-info">
+            <h1 class="product-title">ANTA C202 5 GT</h1>
+            <p class="category">Running Shoes | ANTA</p>
+            <p class="price">$160.00</p>
+            <p class="rating">4.8 <span class="text-warning">★★★★★</span></p>
+
+            <p class="fw-semibold mb-2">Select Size</p>
+
+            <div class="size-grid">
+                <button class="size-btn" type="button">7</button>
+                <button class="size-btn" type="button">7.5</button>
+                <button class="size-btn" type="button">8</button>
+                <button class="size-btn" type="button">8.5</button>
+                <button class="size-btn" type="button">9</button>
+                <button class="size-btn" type="button">9.5</button>
+                <button class="size-btn" type="button">10</button>
+                <button class="size-btn" type="button">10.5</button>
+                <button class="size-btn" type="button">11</button>
+                <button class="size-btn" type="button">11.5</button>
+                <button class="size-btn" type="button">12</button>
+                <button class="size-btn" type="button">13</button>
+            </div>
+
+            <p class="small text-secondary mt-2">Choose a size to continue.</p>
+
+            <div class="purchase">
+                <button class="btn add" type="button" onclick="addToCart()">Add to Cart</button>
+                <button class="btn buy" type="button" onclick="buyNow()">Buy Now</button>
+            </div>
+
+            <div class="details">
+                <p><strong>Product Details</strong></p>
+                <p>The ANTA C202 5 GT is a performance running shoe designed for training and distance running.</p>
+                <hr>
+                <p><strong>Shipping & Returns</strong><br>Shipping and return information would be shown here for this demo product page.</p>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer>
+    <div class="container d-flex justify-content-between flex-wrap gap-2">
+        <strong>ANTA</strong>
+        <span>KEEP MOVING. NEVER STOP.</span>
+        <a class="text-white" href="anta-main-page-linked.html">Back to Home</a>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ANTA Sports</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #171717;
+            background: #fff;
+        }
+
+        .navbar { background: #fff; }
+        .navbar-brand img { width: 95px; height: auto; }
+        .navbar .nav-link {
+            color: #171717;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 12px;
+        }
+        .navbar .nav-link:hover, .kyrie-link { color: blueviolet !important; }
+
+        .search-box {
+            border: 1px solid #bbb;
+            border-radius: 25px;
+            padding: 7px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .search-box input {
+            border: 0;
+            outline: 0;
+            width: 115px;
+        }
+
+        .hero-img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+        .carousel-item img {
+            width: 100%;
+            height: auto;
+            max-height: 720px;
+            object-fit: cover;
+        }
+
+        .section-heading {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 700;
+            margin: 75px 0 30px;
+        }
+
+        .product-card {
+            border: 0;
+            height: 100%;
+            transition: transform .2s ease;
+        }
+        .product-card:hover { transform: translateY(-5px); }
+        .product-card img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: contain;
+            background: #f7f7f7;
+        }
+        .product-card .card-body { padding: 14px 4px; }
+        .product-rating { color: #454545; font-size: 14px; }
+        .product-name { font-weight: 700; margin-bottom: 6px; }
+        .product-price { font-weight: 700; margin-top: 8px; }
+
+        .athlete-card img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+        }
+        .athlete-card h3 { font-size: 24px; margin: 18px 0 10px; }
+        .athlete-card p { line-height: 1.5; }
+
+        .keep-moving {
+            text-align: center;
+            margin: 100px 15px;
+        }
+        .keep-moving h1 {
+            font-size: clamp(42px, 7vw, 72px);
+            font-weight: 800;
+        }
+
+        .member-section {
+            margin-top: 110px;
+            margin-bottom: 90px;
+        }
+        .member-section img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .btn-anta {
+            background: #000;
+            color: #fff;
+            border-radius: 25px;
+            padding: 11px 25px;
+        }
+        .btn-anta:hover { background: #333; color: #fff; }
+
+        .faq-section { background: #f5f5f5; padding: 65px 0; }
+        footer {
+            background: #000;
+            color: #fff;
+            padding: 45px 0 25px;
+        }
+        footer a { color: #fff; text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+        footer ul { padding-left: 18px; line-height: 1.9; }
+        .footer-heading { font-size: 17px; font-weight: 700; }
+
+        @media (max-width: 991px) {
+            .desktop-actions { display: none !important; }
+            .athlete-card img { height: 300px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top border-bottom">
+    <div class="container-fluid px-lg-4">
+        <a class="navbar-brand" href="#home">
+            <img src="https://anta.com/cdn/shop/files/logo_1_7102f8bb-0940-4964-8791-ffbbe8be8763_101x@2x.png?v=1737617985" alt="ANTA logo">
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas"
+            data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-label="Open menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" href="#new-arrivals">New Arrivals</a></li>
+                <li class="nav-item"><a class="nav-link kyrie-link" href="#athletes">Kyrie Irving</a></li>
+                <li class="nav-item"><a class="nav-link" href="#basketball">Basketball</a></li>
+                <li class="nav-item"><a class="nav-link" href="#running">Running</a></li>
+                <li class="nav-item"><a class="nav-link" href="#trail">Trail</a></li>
+                <li class="nav-item"><a class="nav-link" href="#sale">Sale</a></li>
+            </ul>
+
+            <div class="desktop-actions d-flex align-items-center gap-3">
+                <form class="search-box" onsubmit="event.preventDefault(); document.getElementById('new-arrivals').scrollIntoView({behavior:'smooth'});">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" placeholder="Search" aria-label="Search products">
+                </form>
+                <a href="b.html" class="btn border-0" aria-label="Login">
+                    <i class="fa-regular fa-user fs-5"></i>
+                </a>
+                </button>
+                <a href="#new-arrivals" class="text-dark" aria-label="Shopping bag">
+                    <i class="fa-solid fa-bag-shopping fs-5"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title fw-bold" id="mobileMenuLabel">ANTA MENU</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+        <a class="nav-link" href="#new-arrivals" data-bs-dismiss="offcanvas">New Arrivals</a>
+        <a class="nav-link kyrie-link" href="#athletes" data-bs-dismiss="offcanvas">Kyrie Irving</a>
+        <a class="nav-link" href="#basketball" data-bs-dismiss="offcanvas">Basketball</a>
+        <a class="nav-link" href="#running" data-bs-dismiss="offcanvas">Running</a>
+        <a class="nav-link" href="#trail" data-bs-dismiss="offcanvas">Trail</a>
+        <a class="nav-link" href="#sale" data-bs-dismiss="offcanvas">Sale</a>
+        <hr>
+        <button class="btn btn-dark w-100" data-bs-toggle="modal" data-bs-target="#loginModal" data-bs-dismiss="offcanvas">Sign In</button>
+    </div>
+</div>
+
+<main id="home">
+
+    <div id="antaCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#antaCarousel" data-bs-slide-to="0" class="active" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#antaCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#antaCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="showcase-images/slidebar3.png" alt="ANTA featured collection">
+            </div>
+            <div class="carousel-item">
+                <img src="showcase-images/slidebar4.png" alt="ANTA sports collection">
+            </div>
+            <div class="carousel-item">
+                <img src="showcase-images/slidebar2.png" alt="ANTA performance collection">
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#antaCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#antaCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    <section class="container-fluid px-4 px-lg-5" id="new-arrivals">
+        <h1 class="section-heading" id="basketball">Best in the Game</h1>
+        <div class="row g-4">
+
+            <div class="col-6 col-md-4 col-xl-3">
+                <div class="card product-card">
+                    <a href="shockwave7.html">
+                        <img src="shoe-images/shoe1.png" class="card-img-top" alt="ANTA Shock Wave 7">
+                    </a>    
+                    <div class="card-body">
+                        <p class="product-rating">5.0 <span>★★★★★</span> (3)</p>
+                        <p class="product-name">ANTA Shock Wave 7</p>
+                        <p>Basketball shoes<br>1 color</p>
+                        <p class="product-price">$130.00</p>
+                        <button class="btn btn-outline-dark btn-sm" onclick="showProduct('ANTA Shock Wave 7','Basketball shoes · 1 color · $130.00')">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-4 col-xl-3">            
+                <div class="card product-card">
+                    <a href="kai3.html">
+                        <img src="shoe-images/shoe2.png" class="card-img-top" alt="ANTA KAI 3">
+                    </a>
+                    <div class="card-body">
+                        <p class="product-rating">4.7 <span>★★★★★</span> (35)</p>
+                        <p class="product-name">ANTA KAI 3 "432HZ"</p>
+                        <p>Basketball shoes<br>1 color</p>
+                        <p class="product-price">$135.00</p>
+                        <button class="btn btn-outline-dark btn-sm" onclick="showProduct('ANTA KAI 3 432HZ','Basketball shoes · 1 color · $135.00')">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-4 col-xl-3">
+                <div class="card product-card">
+                    <a href="kai2mules.html">
+                        <img src="shoe-images/shoe3.png" alt="ANTA KAI 2 Mule">
+                    </a>
+                    <div class="card-body">
+                        <p class="product-rating">4.8 <span>★★★★★</span> (11)</p>
+                        <p class="product-name">ANTA KAI 2 Mules</p>
+                        <p>Basketball shoes<br>1 color</p>
+                        <p class="product-price">$135.00</p>
+                        <button class="btn btn-outline-dark btn-sm" onclick="showProduct('ANTA KAI 2 Mules','Basketball shoes · 1 color · $135.00')">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-4 col-xl-3">
+                <div class="card product-card">
+                    <a href="kai1yin.html">
+                        <img src="shoe-images/shoe4.png" alt="ANTA KAI 1 Yin">
+                    </a>
+                    <div class="card-body">
+                        <p class="product-rating">4.7 <span>★★★★★</span> (214)</p>
+                        <p class="product-name">Men's ANTA KAI 1 "Yin"</p>
+                        <p>Basketball shoes<br>1 color</p>
+                        <p class="product-price">$125.00</p>
+                        <button class="btn btn-outline-dark btn-sm" onclick="showProduct('Mens ANTA KAI 1 Yin','Basketball shoes · 1 color · $125.00')">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container-fluid px-4 px-lg-5" id="athletes">
+        <h2 class="section-heading">Powered by ANTA Athletes</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="athlete-card">
+                    <img src="athlete-images/athlete1.png" alt="ANTA and Kyrie Irving">
+                    <h3>ANTA x Kyrie Irving</h3>
+                    <p>From game-changing basketball shoes to lifestyle designs, each piece reflects Kyrie Irving's passion, heritage, and commitment to excellence.</p>
+                    <a href="#basketball" class="text-dark fw-bold">Shop Now &gt;</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="athlete-card">
+                    <img src="athlete-images/athlete2.png" alt="ANTA and Klay Thompson">
+                    <h3>ANTA x Klay Thompson</h3>
+                    <p>Inspired by Klay Thompson, from performance-driven basketball shoes to stylish apparel, this collection is built for champions on and off the court.</p>
+                    <a href="#basketball" class="text-dark fw-bold">Shop Now &gt;</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="athlete-card">
+                    <img src="athlete-images/athlete3.png" alt="ANTA and Kenenisa Bekele">
+                    <h3>ANTA x Kenenisa Bekele</h3>
+                    <p>Whether you're chasing personal bests or enjoying your daily run, our footwear is built to sustain every step of your journey.</p>
+                    <a href="#running" class="text-dark fw-bold">Shop Now &gt;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="keep-moving">
+        <h1>KEEP MOVING</h1>
+        <p>Transcending the spirit of sport into your daily life.</p>
+    </section>
+
+    <img src="showcase-images/slidebar2.png" class="hero-img" alt="ANTA featured sports banner">
+
+    <section class="container-fluid px-4 px-lg-5" id="running">
+        <h2 class="section-heading">Running Collection</h2>
+        <div class="row g-4">
+
+            <div class="col-6 col-md-4 col-xl-3">
+                <div class="card product-card">
+                    <a href="c202.html">
+                        <img src="shoe-images/rshoe1.png" alt="ANTA C202">
+                    </a>
+                    <div class="card-body">
+                        <p class="product-rating">4.7 <span>★★★★★</span> (35)</p>
+                        <p class="product-name">Men's ANTA C202</p>
+                        <p>Running shoes<br>5 colors</p>
+                        <p class="product-price">$130.00</p>
+                        <button class="btn btn-outline-dark btn-sm" onclick="showProduct('Mens ANTA C202','Running shoes · 5 colors · $130.00')">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-4 col-xl-3">
+                <div class="card product-card">
+                    <a href="c2026.html">
+                        <img src="shoe-images/rshoe2.png" alt="ANTA C202 6">
+                    </a>        
+                    <div class="card-body">
+                        <p class="product-rating">4.1 <span>★★★★★</span> (54)</p>
+                        <p class="product-name">ANTA C202 6</p>
+                        <p>Running shoes<br>4 colors</p>
+                        <p class="product-price">$135.00</p>
+                        <button class="btn btn-outline-dark btn-sm" onclick="showProduct('ANTA C202 6','Running shoes · 4 colors · $135.00')">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-4 col-xl-3">
+                <div class="card product-card">
+                    <a href="c202g92.html">
+                        <img src="shoe-images/rshoe3.png" alt="ANTA C202 G9 2">
+                    </a>
+                    <div class="card-body">
+                        <p class="product-rating">5.0 <span>★★★★★</span> (2)</p>
+                        <p class="product-name">ANTA C202 G9 2</p>
+                        <p>Running shoes<br>1 color</p>
+                        <p class="product-price">$200.00</p>
+                        <button class="btn btn-outline-dark btn-sm" onclick="showProduct('ANTA C202 G9 2','Running shoes · 1 color · $200.00')">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-4 col-xl-3">
+                <div class="card product-card">
+                    <a href="c2025gt.html">
+                        <img src="shoe-images/rshoe4.png" alt="ANTA C202 5 GT">
+                    </a>
+                    <div class="card-body">
+                        <p class="product-rating">4.7 <span>★★★★★</span> (29)</p>
+                        <p class="product-name">ANTA C202 5 GT</p>
+                        <p>Running shoes<br>5 colors</p>
+                        <p class="product-price">$220.00</p>
+                        <button class="btn btn-outline-dark btn-sm" onclick="showProduct('ANTA C202 5 GT','Running shoes · 5 colors · $220.00')">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container-fluid px-4 px-lg-5" id="trail">
+        <h2 class="section-heading">Style Meets Performance</h2>
+        <div class="row g-4">
+
+            <div class="col-6 col-md-4 col-xl-3">
+                <div class="card product-card">
+                    <a href="kaigametank.html">
+                        <img src="clothes-images/clothes1.png" alt="ANTA KAI Game Tank">
+                    </a>
+                    <div class="card-body">
+                        <p class="product-rating">5.0 <span>★★★★★</span> (2)</p>
+                        <p class="product-name">ANTA KAI Game Tank</p>
+                        <p>Tank Tops · 2 colors</p>
+                        <p class="product-price">$50.00</p>
+                        <button class="btn btn-outline-dark btn-sm" onclick="showProduct('ANTA KAI Game Tank','Tank top · 2 colors · $50.00')">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-4 col-xl-3">
+                <div class="card product-card">
+                    <a href="kailogogameshorts.html">
+                        <img src="clothes-images/clothes2.png" alt="ANTA KAI Logo Game Shorts">
+                    </a>
+                    <div class="card-body">
+                        <p class="product-rating">5.0 <span>★★★★★</span> (13)</p>
+                        <p class="product-name">ANTA KAI Logo Game Shorts</p>
+                        <p>Shorts · 6 colors</p>
+                        <p class="product-price">$50.00</p>
+                        <button class="btn btn-outline-dark btn-sm" onclick="showProduct('ANTA KAI Logo Game Shorts','Shorts · 6 colors · $50.00')">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-4 col-xl-3">
+                <div class="card product-card">
+                    <a href="kailogojacket.html">
+                        <img src="clothes-images/clothes3.png" alt="ANTA KAI Logo Jacket">
+                    </a>
+                    <div class="card-body">
+                        <p class="product-rating">4.4 <span>★★★★★</span> (7)</p>
+                        <p class="product-name">ANTA KAI Logo Jacket</p>
+                        <p>Jacket · 1 color</p>
+                        <p class="product-price">$125.00</p>
+                        <button class="btn btn-outline-dark btn-sm" onclick="showProduct('ANTA KAI Logo Jacket','Jacket · 1 color · $125.00')">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-4 col-xl-3">
+                <div class="card product-card">
+                    <a href="kailongsleevetee.html">
+                        <img src="clothes-images/clothes4.png" alt="ANTA KAI Long Sleeve Tee">
+                    </a>
+                    <div class="card-body">
+                        <p class="product-rating">5.0 <span>★★★★★</span> (1)</p>
+                        <p class="product-name">ANTA KAI Long-Sleeve Tee</p>
+                        <p>T-Shirts · 1 color</p>
+                        <p class="product-price">$60.00</p>
+                        <button class="btn btn-outline-dark btn-sm" onclick="showProduct('ANTA KAI Long-Sleeve Tee','Long-sleeve T-shirt · 1 color · $60.00')">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container my-5 py-4">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h2 class="fw-bold">ABOUT ANTA</h2>
+                <p>ANTA brings together sports performance, innovation, and style.</p>
+                <button class="btn btn-anta" type="button" data-bs-toggle="collapse" data-bs-target="#aboutMore" aria-expanded="false" aria-controls="aboutMore">
+                    Learn More
+                </button>
+                <div class="collapse mt-3" id="aboutMore">
+                    <p>Explore basketball footwear, running shoes, athletic clothing, and collections connected to professional athletes. ANTA products are made for people who enjoy sport and movement.</p>
+                </div>
+            </div>
+            <div class="col-md-6 mt-4 mt-md-0">
+                <div class="accordion" id="antaFAQ">
+                    <h2 class="fw-bold mb-3">Frequently Asked Questions</h2>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">What is ANTA?</button>
+                        </h2>
+                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#antaFAQ">
+                            <div class="accordion-body">ANTA is a sportswear brand offering athletic shoes, clothing, and accessories.</div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">What products does ANTA sell?</button>
+                        </h2>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#antaFAQ">
+                            <div class="accordion-body">ANTA sells basketball shoes, running shoes, apparel, and sports accessories.</div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">Does ANTA make basketball shoes?</button>
+                        </h2>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#antaFAQ">
+                            <div class="accordion-body">Yes. ANTA has basketball footwear collections, including KAI products.</div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">Where can I find ANTA products?</button>
+                        </h2>
+                        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#antaFAQ">
+                            <div class="accordion-body">Visit <a href="https://anta.com/" target="_blank" rel="noopener">the official ANTA website</a> to explore its products.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container member-section" id="sale">
+        <div class="row align-items-center g-4">
+            <div class="col-md-6">
+                <img src="showcase-images/ANTA member.png" alt="ANTA membership promotion">
+            </div>
+            <div class="col-md-6">
+                <h2 class="display-5 fw-bold">Become an ANTA Member</h2>
+                <p>Squad up to be the first to know about member-only drops, events and get 10% OFF on your first order!</p>
+                <button class="btn btn-anta mt-3" data-bs-toggle="modal" data-bs-target="#joinModal">Join Now</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="container my-5" id="contact">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+                <h2 class="section-heading text-center mt-4">Contact Us</h2>
+                <form onsubmit="event.preventDefault(); alert('Thanks! Your demo message has been submitted.'); this.reset();">
+                    <div class="mb-3">
+                        <label for="contactName" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="contactName" placeholder="Enter your name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="contactEmail" class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="contactEmail" placeholder="Enter your email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="contactMessage" class="form-label">Message</label>
+                        <textarea class="form-control" id="contactMessage" rows="4" placeholder="Write your message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-anta">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="productModalTitle">Product Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="productModalDescription"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-dark" onclick="alert('Thanks for your interest in ANTA!')">I'm Interested</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="loginModalTitle">ANTA Member Sign In</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="event.preventDefault(); alert('Demo sign-in submitted!'); this.reset();">
+                    <label for="loginEmail" class="form-label">Email</label>
+                    <input type="email" id="loginEmail" class="form-control mb-3" placeholder="Enter your email" required>
+                    <label for="loginPassword" class="form-label">Password</label>
+                    <input type="password" id="loginPassword" class="form-control mb-3" placeholder="Enter your password" required>
+                    <button type="submit" class="btn btn-dark w-100">Sign In</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="joinModal" tabindex="-1" aria-labelledby="joinModalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="joinModalTitle">Join the ANTA Tribe</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="event.preventDefault(); alert('Thanks for joining the demo membership list!'); this.reset(); bootstrap.Modal.getInstance(document.getElementById('joinModal')).hide();">
+                    <label for="memberEmail" class="form-label">Email Address</label>
+                    <input type="email" id="memberEmail" class="form-control mb-3" placeholder="Enter your email" required>
+                    <button type="submit" class="btn btn-dark w-100">Join Now</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-5">
+                <h2 class="fw-bold">ANTA</h2>
+                <p>Keep moving. Never stop.</p>
+            </div>
+            <div class="col-lg-4">
+                <h3 class="footer-heading">Join The ANTA Tribe</h3>
+                <form onsubmit="event.preventDefault(); alert('Thanks for subscribing!'); this.reset();">
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Enter your email" required>
+                        <button class="btn btn-light" type="submit">Sign Up</button>
+                    </div>
+                </form>
+                <p class="small mt-2">By signing up, you agree to share your information with ANTA. See our <a href="#">Privacy Policy</a>.</p>
+            </div>
+        </div>
+
+        <hr class="border-secondary my-4">
+
+        <div class="row g-4">
+            <div class="col-6 col-md-4 col-lg-2">
+                <h4 class="footer-heading">Products</h4>
+                <ul><li>ANTA KAI</li><li>Basketball</li><li>Running</li><li>Trail</li></ul>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <h4 class="footer-heading">Athletes</h4>
+                <ul><li>Kyrie Irving</li><li>Klay Thompson</li><li>Donte DiVincenzo</li><li>Kenenisa Bekele</li></ul>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <h4 class="footer-heading">Partnership</h4>
+                <ul><li>Affiliate Program</li><li>Business Cooperation</li><li>Influencer Program</li><li>Press Inquiry</li></ul>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <h4 class="footer-heading">Support</h4>
+                <ul><li>Help Center</li><li>Find a Store</li><li>Track My Order</li><li>Returns & Exchanges</li><li>Shoe Size Guide</li></ul>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <h4 class="footer-heading">Company</h4>
+                <ul><li>About ANTA</li><li>ANTA Membership</li><li>Refer a Friend</li><li>Newsroom</li><li>Product Information</li></ul>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <h4 class="footer-heading">Follow Us</h4>
+                <p>Facebook<br>Instagram<br>YouTube<br>TikTok</p>
+            </div>
+        </div>
+
+        <hr class="border-secondary mt-4">
+        <p class="text-center small mb-0">© 2026 ANTA Sports Website Project</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    function showProduct(name, description) {
+        document.getElementById("productModalTitle").textContent = name;
+        document.getElementById("productModalDescription").textContent = description;
+
+        const productModal = new bootstrap.Modal(document.getElementById("productModal"));
+        productModal.show();
+    }
+</script>
+
+</body>
+</html>
